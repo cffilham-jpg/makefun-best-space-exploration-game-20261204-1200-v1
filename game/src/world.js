@@ -186,7 +186,7 @@ export function landOrLift(world, audio) {
   world.visited.add(site.id);
   if (!site.found) {
     const label = site.kind === "ocean" ? "Blue Archive of " + site.name : site.epithet + " of " + site.name;
-    site.kind = "planet";
+    site.landed = true;
     world.ship.science += Math.round(site.yield * 0.45);
     site.found = true;
     site.discoveredAt = world.timer;
