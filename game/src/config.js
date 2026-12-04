@@ -3,7 +3,7 @@ export const PALETTE = Object.freeze({
   ink: "#06101d", panel: "#0b1928", cyan: "#62eee0", pale: "#dffcf5", gold: "#ffd28a",
   muted: "#7994a4", coral: "#ff6e6b", violet: "#a98bff", green: "#9bffc8",
 });
-export const START = Object.freeze({ x: 430, y: 690, fuel: 100, hull: 100, cargoCap: 12 });
+export const START = Object.freeze({ x: 430, y: 690, fuel: 80, fuelCap: 100, hull: 100, cargoCap: 12 });
 export const SITE_SEEDS = Object.freeze([
   { id: "vesskar", name: "Vesskar", epithet: "Glass Dunes", kind: "desert", x: 745, y: 430, yield: 40, hazard: 1, radius: 40, scanned: true },
   { id: "thrensong", name: "Thren", epithet: "Singing Ice", kind: "frost", x: 1020, y: 350, yield: 54, hazard: 2, radius: 36 },

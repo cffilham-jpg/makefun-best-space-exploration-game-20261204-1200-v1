@@ -3,7 +3,7 @@ import { START } from "./config.js";
 export function createShip() {
   return {
     x: START.x, y: START.y, vx: 26, vy: -8, angle: -0.42,
-    fuel: START.fuel, fuelCap: START.fuel, hull: START.hull, hullCap: START.hull,
+    fuel: START.fuel, fuelCap: START.fuelCap, hull: START.hull, hullCap: START.hull,
     cargo: 0, cargoCap: START.cargoCap, science: 0, upgrades: new Set(),
     trail: [], heat: 0, thrusting: false, boosting: false,
   };

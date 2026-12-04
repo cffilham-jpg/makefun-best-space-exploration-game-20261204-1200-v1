@@ -239,7 +239,7 @@ export function buyUpgrade(world, id, audio) {
   world.ship.science -= upgrade.cost;
   world.ship.upgrades.add(id);
   if (id === "tank") {
-    const added = Math.round(START.fuel * 0.6);
+    const added = Math.round(START.fuelCap * 0.6);
     world.ship.fuelCap += added;
     world.ship.fuel += added;
   }
