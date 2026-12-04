@@ -68,7 +68,7 @@ export function scanNearest(world, audio) {
   audio?.play("scan");
   world.rings.push({ x: world.ship.x, y: world.ship.y, radius: 20, life: 1.1, maxLife: 1.1 });
   world.pulse = 0.45;
-  const range = world.ship.upgrades.has("scanner") ? 470 : 260;
+  const range = world.ship.upgrades.has("scanner") ? 648 : 360;
   const candidates = world.galaxy.sites
     .filter((site) => !site.explored && distanceBetween(world.ship, site) < range)
     .sort((a, b) => distanceBetween(world.ship, a) - distanceBetween(world.ship, b));
@@ -176,6 +176,16 @@ export function landOrLift(world, audio) {
     world.best = Math.max(world.best, finalScore);
     localStorage.setItem("starward-best", String(world.best));
     notify(world, "EXPEDITION COMPLETE", "The last light is yours to name.", "good");
+    audio?.play("discovery");
+    return;
+  }
+  if (site.kind === "distress" && world.rescueMarked) {
+    world.visited.add(site.id);
+    site.found = true;
+    world.ship.science += 65;
+    pushLog(world, "RESCUE COMPLETE", "Mercy Call crew recovered · +65 SCIENCE", "discovery");
+    notify(world, "RESCUE COMPLETE", "Mercy Call crew recovered  +65 SCIENCE", "good");
+    floating(world, site.x, site.y, "+65 SCIENCE", "#ffe09a");
     audio?.play("discovery");
     return;
   }

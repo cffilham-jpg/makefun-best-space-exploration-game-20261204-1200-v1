@@ -54,11 +54,15 @@ export function prepareShot(name, seed = 1) {
     world.ship.science = 240;
     world.ship.cargo = 6;
     world.ship.thrusting = true;
-    world.galaxy.sites.find((site) => site.id === "cinder").x = 430;
+    world.ship.heat = 0.8;
+    world.coverShot = true;
+    world.galaxy.sites.find((site) => site.id === "cinder").x = 400;
     world.galaxy.sites.find((site) => site.id === "cinder").y = 365;
+    world.galaxy.sites.find((site) => site.id === "thrensong").x = 915;
     world.galaxy.sites.find((site) => site.id === "thrensong").y = 410;
     world.galaxy.sites.find((site) => site.id === "vesskar").y = 495;
     world.galaxy.sites.find((site) => site.id === "pelagos").y = 860;
+    world.galaxy.sites.find((site) => site.id === "verdance").x = 1150;
     world.galaxy.sites.find((site) => site.id === "verdance").y = 670;
     world.galaxy.sites.find((site) => site.id === "calder").y = 780;
     world.waypointId = "vesskar";
@@ -70,8 +74,7 @@ export function prepareShot(name, seed = 1) {
     world.particles.push({ x: world.ship.x - 27, y: world.ship.y - 45, vx: -15, vy: -28, life: 0.72, size: 3, color: "#81fff0" });
     world.particles.push({ x: world.ship.x + 18, y: world.ship.y - 18, vx: 19, vy: -11, life: 0.68, size: 2, color: "#fff0b2" });
     world.floaters.push({ x: world.ship.x + 12, y: world.ship.y + 62, message: "SCAN PULSE · 3 CONTACTS", color: "#9bfff0", life: 0.95, maxLife: 1.2 });
-    notify(world, "SIGNAL ACQUIRED", "Vesskar · desert world · yield 40", "info");
-    world.banner.until = world.timer + 2.1;
+    world.banner = null;
   } else if (name === "surface") {
     const site = world.galaxy.sites.find((entry) => entry.id === "pelagos");
     site.explored = true;

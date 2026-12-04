@@ -315,6 +315,14 @@ function drawSites(ctx, world, project, chart = false) {
   for (const site of world.galaxy.sites) {
     const p = project(site.x, site.y);
     if (!chart && (p.x < -130 || p.x > 1410 || p.y < -130 || p.y > 850)) continue;
+    if (chart && !site.explored) {
+      ctx.strokeStyle = "rgba(156,185,198,0.36)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.stroke();
+      text(ctx, "?", p.x, p.y + 1, 11, "#b3c3ca", 800, "center");
+      drawSiteLabel(ctx, site, p, chart);
+      continue;
+    }
     const iconSite = chart ? { ...site, radius: site.radius * 0.44 } : site;
     if (site.kind === "station") drawStation(ctx, iconSite, p, world.timer);
     else if (site.kind === "derelict" || site.kind === "cache" || site.kind === "distress") drawAnomaly(ctx, iconSite, p, world.timer);
