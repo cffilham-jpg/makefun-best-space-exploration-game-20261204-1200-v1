@@ -111,7 +111,7 @@ export function updateHud(world) {
   const banner = el("banner");
   banner.className = "banner hidden";
   if (world.banner && world.timer < world.banner.until && world.mode !== "complete" && world.mode !== "lost") {
-    banner.className = "banner " + world.banner.style;
+    banner.className = "banner " + world.banner.style + (world.banner.title === "NEW DISCOVERY" ? " discovery-focus" : "");
     banner.innerHTML = '<b>' + world.banner.title + '</b><small>' + world.banner.detail + '</small>';
   }
   el("status").textContent = world.mode + " · fuel " + number(ship.fuel) + " · science " + number(ship.science) + " · cargo " + ship.cargo;

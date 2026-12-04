@@ -280,6 +280,7 @@ export function updateWorld(world, controls, dt, audio) {
     p.life -= dt;
     p.y -= 27 * dt;
   }
+  if (world.chart) return;
 
   if (world.mode === "surface") {
     const rover = world.surface.rover;
@@ -350,6 +351,8 @@ export function handleAction(world, action, audio) {
   } else if (action === "pause" && world.mode !== "title" && world.mode !== "complete" && world.mode !== "lost") {
     world.paused = !world.paused;
     audio?.play("click");
+  } else if (action === "resume") {
+    world.paused = false;
   } else if (action === "mute") {
     world.muted = audio?.toggle() ?? !world.muted;
   } else if (action === "scan") {

@@ -27,8 +27,8 @@ export class FlightInput {
     this.canvas.addEventListener("pointerdown", (event) => {
       const box = this.canvas.getBoundingClientRect();
       this.onPointer({
-        x: (event.clientX - box.left) * (this.canvas.width / box.width),
-        y: (event.clientY - box.top) * (this.canvas.height / box.height),
+        x: (event.clientX - box.left) * (1280 / box.width),
+        y: (event.clientY - box.top) * (720 / box.height),
         button: event.button,
       });
       this.canvas.setPointerCapture(event.pointerId);
