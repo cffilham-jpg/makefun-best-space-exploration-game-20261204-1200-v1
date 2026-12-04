@@ -11,6 +11,7 @@ const context = canvas.getContext("2d", { alpha: false });
 const audio = new FlightAudio();
 const query = new URLSearchParams(window.location.search);
 const seed = Number(query.get("seed") || 1);
+const screenshotMode = query.has("shot");
 let world = query.has("shot") ? prepareShot(query.get("shot"), seed) : createWorld(seed);
 let lastFrame = 0;
 let accumulator = 0;
@@ -70,11 +71,12 @@ function frame(timestamp) {
   lastFrame = timestamp;
   accumulator += elapsed;
   let updates = 0;
-  while (accumulator >= fixedStep && updates < 5) {
+  while (!screenshotMode && accumulator >= fixedStep && updates < 5) {
     updateWorld(world, input.controls(), fixedStep, audio);
     accumulator -= fixedStep;
     updates++;
   }
+  if (screenshotMode) accumulator = 0;
   render(context, world, elapsed);
   updateHud(world);
   requestAnimationFrame(frame);

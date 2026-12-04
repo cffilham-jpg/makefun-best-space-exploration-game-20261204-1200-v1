@@ -53,6 +53,12 @@ export function prepareShot(name, seed = 1) {
     world.ship.hull = 84;
     world.ship.science = 240;
     world.ship.cargo = 6;
+    world.galaxy.sites.find((site) => site.id === "cinder").y = 365;
+    world.galaxy.sites.find((site) => site.id === "thrensong").y = 410;
+    world.galaxy.sites.find((site) => site.id === "vesskar").y = 495;
+    world.galaxy.sites.find((site) => site.id === "pelagos").y = 860;
+    world.galaxy.sites.find((site) => site.id === "verdance").y = 670;
+    world.galaxy.sites.find((site) => site.id === "calder").y = 780;
     world.waypointId = "vesskar";
     visibleContacts(world, ["vesskar", "thrensong", "pelagos", "verdance", "calder", "cinder"]);
     world.timer = 12;
@@ -72,7 +78,7 @@ export function prepareShot(name, seed = 1) {
     world.mode = "surface";
     world.surface = {
       site, first: false, moonPhase: 0.8,
-      rover: { x: 640, y: 548, vx: 110 },
+      rover: { x: 742, y: 548, vx: 110 },
       nodes: [
         { id: 0, x: 770, y: 550, amount: 2, gathered: false, hue: "#7affdc" },
         { id: 1, x: 355, y: 502, amount: 1, gathered: false, hue: "#ffdc95" },
