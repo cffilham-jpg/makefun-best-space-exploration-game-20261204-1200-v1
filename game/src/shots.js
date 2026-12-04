@@ -140,8 +140,5 @@ export function prepareShot(name, seed = 1) {
 
 export function announceShotReady(canvas, ctx, world) {
   render(ctx, world, 0);
-  requestAnimationFrame(() => {
-    render(ctx, world, 0);
-    document.title = "SHOT-READY";
-  });
+  document.title = "SHOT-READY";
 }

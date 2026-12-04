@@ -85,8 +85,6 @@ function frame(timestamp) {
 requestAnimationFrame(frame);
 
 if (query.has("shot")) {
-  requestAnimationFrame(() => {
-    updateHud(world);
-    announceShotReady(canvas, context, world);
-  });
+  updateHud(world);
+  announceShotReady(canvas, context, world);
 }
