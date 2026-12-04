@@ -100,9 +100,18 @@ function text(ctx, value, x, y, size = 12, color = PALETTE.pale, weight = 600, a
 }
 
 function glow(ctx, x, y, radius, color, alpha = 0.5) {
+  let rgb = color;
+  if (color.startsWith("#")) {
+    const value = color.slice(1);
+    const full = value.length === 3 ? value.split("").map((part) => part + part).join("") : value;
+    rgb = "rgb(" + parseInt(full.slice(0, 2), 16) + "," + parseInt(full.slice(2, 4), 16) + "," + parseInt(full.slice(4, 6), 16) + ")";
+  }
+  const channels = rgb.match(/[\d.]+/g) || [100, 220, 210];
+  const center = "rgba(" + channels[0] + "," + channels[1] + "," + channels[2] + "," + alpha + ")";
+  const edge = "rgba(" + channels[0] + "," + channels[1] + "," + channels[2] + ",0)";
   const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  gradient.addColorStop(0, color.replace(")", "," + alpha + ")").replace("rgb", "rgba"));
-  gradient.addColorStop(1, color.replace(")", ",0)").replace("rgb", "rgba"));
+  gradient.addColorStop(0, center);
+  gradient.addColorStop(1, edge);
   ctx.fillStyle = gradient;
   ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
 }
@@ -306,18 +315,19 @@ function drawSites(ctx, world, project, chart = false) {
   for (const site of world.galaxy.sites) {
     const p = project(site.x, site.y);
     if (!chart && (p.x < -130 || p.x > 1410 || p.y < -130 || p.y > 850)) continue;
-    if (site.kind === "station") drawStation(ctx, site, p, world.timer);
-    else if (site.kind === "derelict" || site.kind === "cache" || site.kind === "distress") drawAnomaly(ctx, site, p, world.timer);
+    const iconSite = chart ? { ...site, radius: site.radius * 0.44 } : site;
+    if (site.kind === "station") drawStation(ctx, iconSite, p, world.timer);
+    else if (site.kind === "derelict" || site.kind === "cache" || site.kind === "distress") drawAnomaly(ctx, iconSite, p, world.timer);
     else if (site.kind === "beacon") drawBeacon(ctx, p, world.timer);
     else if (site.kind === "asteroids") {
       ctx.strokeStyle = "rgba(193,205,220,0.4)";
       ctx.setLineDash([5, 7]);
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, site.radius, site.radius * 1.28, 0.16, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, iconSite.radius, iconSite.radius * 1.28, 0.16, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
-    } else drawPlanet(ctx, site, p, world.timer);
+    } else drawPlanet(ctx, iconSite, p, world.timer);
     ctx.strokeStyle = site.explored ? "rgba(120,236,220,0.4)" : "rgba(180,200,220,0.21)";
     ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(15, site.radius * 1.45), 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(chart ? 10 : 15, iconSite.radius * 1.45), 0, Math.PI * 2); ctx.stroke();
     drawSiteLabel(ctx, site, p, chart);
   }
 }
@@ -570,6 +580,17 @@ function drawSurface(ctx, world) {
   text(ctx, "SURFACE SURVEY / " + site.name.toUpperCase(), 54, 124, 12, "#dcfff4", 800);
   text(ctx, "DRIVE OVER LUMINOUS DEPOSITS TO GATHER", 54, 143, 8, "#9dc9c6", 700);
   text(ctx, "ROVER " + Math.floor(rover.x / 10).toString().padStart(2, "0") + "°", rover.x, rover.y + 43, 8, "#d8fff3", 700, "center");
+  for (const item of world.floaters) {
+    ctx.globalAlpha = Math.min(1, item.life * 1.7);
+    text(ctx, item.message, item.x, item.y, 13, item.color, 800, "center");
+  }
+  ctx.globalAlpha = 1;
+  for (const particle of world.particles) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, particle.life * 1.7));
+    ctx.fillStyle = particle.color;
+    ctx.beginPath(); ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }
 
 export function render(ctx, world, delta = 0) {
