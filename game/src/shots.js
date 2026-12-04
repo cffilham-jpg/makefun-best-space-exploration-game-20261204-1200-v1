@@ -54,6 +54,7 @@ export function prepareShot(name, seed = 1) {
     world.ship.science = 240;
     world.ship.cargo = 6;
     world.ship.thrusting = true;
+    world.ship.boosting = true;
     world.ship.heat = 0.8;
     world.coverShot = true;
     world.galaxy.sites.find((site) => site.id === "cinder").x = 400;

@@ -377,13 +377,13 @@ function drawShip(ctx, world, project) {
     ctx.beginPath(); ctx.arc(point.x, point.y, 1.2 + i / ship.trail.length * 1.8, 0, Math.PI * 2); ctx.fill();
   }
   if (ship.thrusting) {
-    const flame = 28 + Math.sin(world.timer * 58) * 8 + ship.heat * 10;
+    const flame = 37 + Math.sin(world.timer * 58) * 8 + ship.heat * 10;
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ship.angle);
-    ctx.shadowColor = ship.boosting ? "#ff9a70" : "#69ffe0";
+    ctx.shadowColor = ship.boosting ? "#ff8c62" : "#69ffe0";
     ctx.shadowBlur = 25;
-    ctx.fillStyle = ship.boosting ? "#ffe0a1" : "#c4fff1";
+    ctx.fillStyle = ship.boosting ? "#fff0b9" : "#c4fff1";
     ctx.beginPath(); ctx.moveTo(-10, -7); ctx.lineTo(-flame - 16, 0); ctx.lineTo(-10, 7); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ship.boosting ? "#ff826a" : "#57d9ed";
+    ctx.fillStyle = ship.boosting ? "#ff745f" : "#57d9ed";
     ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(-flame, 0); ctx.lineTo(-10, 4); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
