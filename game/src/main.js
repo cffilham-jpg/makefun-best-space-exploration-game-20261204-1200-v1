@@ -4,14 +4,14 @@ import { FlightInput } from "./input.js";
 import { updateHud, wireHud } from "./hud.js";
 import { render, siteAtPointer } from "./render.js";
 import { prepareShot, announceShotReady } from "./shots.js";
-import { handleAction, selectWaypoint, snapshot, updateWorld } from "./world.js";
+import { createWorld, handleAction, selectWaypoint, snapshot, updateWorld } from "./world.js";
 
 const canvas = document.getElementById("flight");
 const context = canvas.getContext("2d", { alpha: false });
 const audio = new FlightAudio();
 const query = new URLSearchParams(window.location.search);
 const seed = Number(query.get("seed") || 1);
-let world = query.has("shot") ? prepareShot(query.get("shot"), seed) : (await import("./world.js")).createWorld(seed);
+let world = query.has("shot") ? prepareShot(query.get("shot"), seed) : createWorld(seed);
 let lastFrame = 0;
 let accumulator = 0;
 const fixedStep = VIEW.step;
@@ -29,7 +29,7 @@ function performAction(action) {
 }
 
 wireHud(performAction);
-new FlightInput(canvas, performAction, ({ x, y }) => {
+const input = new FlightInput(canvas, performAction, ({ x, y }) => {
   if (world.mode === "title" || world.mode === "complete" || world.mode === "lost") return;
   const site = siteAtPointer(world, x, y);
   if (site) selectWaypoint(world, site.id, audio);
@@ -71,7 +71,7 @@ function frame(timestamp) {
   accumulator += elapsed;
   let updates = 0;
   while (accumulator >= fixedStep && updates < 5) {
-    updateWorld(world, new FlightInputProxy().controls(), fixedStep, audio);
+    updateWorld(world, input.controls(), fixedStep, audio);
     accumulator -= fixedStep;
     updates++;
   }
@@ -80,20 +80,6 @@ function frame(timestamp) {
   requestAnimationFrame(frame);
 }
 
-class FlightInputProxy {
-  static current;
-  constructor() { return FlightInputProxy.current; }
-  controls() { return {}; }
-}
-
-// The live input object is shared by the fixed-step loop and keyboard listeners.
-const liveInput = new FlightInput(canvas, performAction, ({ x, y }) => {
-  if (world.mode === "title" || world.mode === "complete" || world.mode === "lost") return;
-  const site = siteAtPointer(world, x, y);
-  if (site) selectWaypoint(world, site.id, audio);
-  updateHud(world);
-});
-FlightInputProxy.current = liveInput;
 requestAnimationFrame(frame);
 
 if (query.has("shot")) {
