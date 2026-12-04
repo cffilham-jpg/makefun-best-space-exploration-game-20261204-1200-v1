@@ -53,6 +53,8 @@ export function prepareShot(name, seed = 1) {
     world.ship.hull = 84;
     world.ship.science = 240;
     world.ship.cargo = 6;
+    world.ship.thrusting = true;
+    world.galaxy.sites.find((site) => site.id === "cinder").x = 430;
     world.galaxy.sites.find((site) => site.id === "cinder").y = 365;
     world.galaxy.sites.find((site) => site.id === "thrensong").y = 410;
     world.galaxy.sites.find((site) => site.id === "vesskar").y = 495;
