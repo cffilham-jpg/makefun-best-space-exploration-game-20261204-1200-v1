@@ -456,7 +456,7 @@ function drawFlight(ctx, world) {
 }
 
 function drawChart(ctx, world) {
-  ctx.fillStyle = "rgba(3,10,20,0.93)";
+  ctx.fillStyle = "#050c18";
   ctx.fillRect(0, 0, 1280, 720);
   for (const star of stars) {
     ctx.fillStyle = "rgba(198,226,246," + star.a * 0.72 + ")";
@@ -576,9 +576,9 @@ function drawSurface(ctx, world) {
   }
   ctx.fillStyle = "#ffd58d"; ctx.fillRect(24, -4, 6, 4);
   ctx.restore();
-  roundedRect(ctx, 36, 104, 330, 50, 8, "rgba(8,20,34,0.76)", "rgba(127,239,219,0.33)");
-  text(ctx, "SURFACE SURVEY / " + site.name.toUpperCase(), 54, 124, 12, "#dcfff4", 800);
-  text(ctx, "DRIVE OVER LUMINOUS DEPOSITS TO GATHER", 54, 143, 8, "#9dc9c6", 700);
+  roundedRect(ctx, 340, 104, 338, 50, 8, "rgba(8,20,34,0.76)", "rgba(127,239,219,0.33)");
+  text(ctx, "SURFACE SURVEY / " + site.name.toUpperCase(), 358, 124, 12, "#dcfff4", 800);
+  text(ctx, "DRIVE OVER LUMINOUS DEPOSITS TO GATHER", 358, 143, 8, "#9dc9c6", 700);
   text(ctx, "ROVER " + Math.floor(rover.x / 10).toString().padStart(2, "0") + "°", rover.x, rover.y + 43, 8, "#d8fff3", 700, "center");
   for (const item of world.floaters) {
     ctx.globalAlpha = Math.min(1, item.life * 1.7);
