@@ -296,6 +296,7 @@ function drawRockField(ctx, world, project) {
 }
 
 function drawSiteLabel(ctx, site, p, chart = false) {
+  if (!site.explored && chart) return;
   const label = site.explored ? (chart ? site.name : siteLabel(site)).toUpperCase() : "?";
   if (!site.explored && !chart) {
     ctx.strokeStyle = "rgba(149,173,194,0.36)";
