@@ -18,7 +18,7 @@ export function wireHud(onAction) {
 function showModal(world) {
   const modal = el("modal");
   const content = el("modal-content");
-  if (world.mode === "flight" && !world.paused) {
+  if (["flight", "surface", "station"].includes(world.mode) && !world.paused) {
     modal.classList.add("hidden");
     return;
   }
@@ -104,8 +104,9 @@ export function updateHud(world) {
   el("contact-name").textContent = (closest?.name || "OPEN SPACE").toUpperCase();
   el("contact-kind").textContent = world.mode === "surface" ? "SURFACE SURVEY IN PROGRESS" : closest ? (closest.explored ? closest.kind.toUpperCase() + " · " + Math.round(distanceBetween(ship, closest)) + " KM" : "UNSCANNED SIGNAL · " + Math.round(distanceBetween(ship, closest)) + " KM") : "NO CONTACT";
   const mode = world.chart ? "STAR CHART / PLOTTING" : world.mode === "surface" ? "PLANETARY SURFACE SURVEY" : world.mode === "station" ? "STATION DOCKED / SERVICES ONLINE" : "EXPLORATION FLIGHT";
+  el("interface").classList.toggle("chart-mode", world.chart);
   el("mode-label").firstChild.textContent = mode + " ";
-  el("chart-hint").classList.toggle("hidden", !world.chart);
+  el("chart-hint").classList.add("hidden");
   el("toast").classList.toggle("hidden", !world.toast || world.timer > world.toast.until);
   el("toast").textContent = world.toast?.message || "";
   const banner = el("banner");

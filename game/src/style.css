@@ -20,6 +20,7 @@ body { color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system,
   mix-blend-mode: multiply;
 }
 #interface { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.chart-mode .topbar, .chart-mode .left-rail, .chart-mode .right-rail, .chart-mode .bottombar, .chart-mode .chart-hint { display: none !important; }
 .topbar, .bottombar { position: absolute; display: flex; align-items: center; pointer-events: auto; }
 .topbar {
   top: 0; left: 0; right: 0; height: 70px; padding: 0 29px;
