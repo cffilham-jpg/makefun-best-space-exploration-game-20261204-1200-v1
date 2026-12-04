@@ -377,14 +377,14 @@ function drawShip(ctx, world, project) {
     ctx.beginPath(); ctx.arc(point.x, point.y, 1.2 + i / ship.trail.length * 1.8, 0, Math.PI * 2); ctx.fill();
   }
   if (ship.thrusting) {
-    const flame = 17 + Math.sin(world.timer * 58) * 7 + ship.heat * 9;
+    const flame = 28 + Math.sin(world.timer * 58) * 8 + ship.heat * 10;
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ship.angle);
-    ctx.shadowColor = ship.boosting ? "#ffb37c" : "#5ceee0";
-    ctx.shadowBlur = 22;
-    ctx.fillStyle = ship.boosting ? "#ffd49c" : "#a7fff0";
-    ctx.beginPath(); ctx.moveTo(-12, -5); ctx.lineTo(-flame - 10, 0); ctx.lineTo(-12, 5); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ship.boosting ? "#ff806a" : "#48cbe2";
-    ctx.beginPath(); ctx.moveTo(-11, -3); ctx.lineTo(-flame, 0); ctx.lineTo(-11, 3); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = ship.boosting ? "#ff9a70" : "#69ffe0";
+    ctx.shadowBlur = 25;
+    ctx.fillStyle = ship.boosting ? "#ffe0a1" : "#c4fff1";
+    ctx.beginPath(); ctx.moveTo(-10, -7); ctx.lineTo(-flame - 16, 0); ctx.lineTo(-10, 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = ship.boosting ? "#ff826a" : "#57d9ed";
+    ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(-flame, 0); ctx.lineTo(-10, 4); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
   glow(ctx, p.x, p.y, 44, "#75e9dc", 0.22);

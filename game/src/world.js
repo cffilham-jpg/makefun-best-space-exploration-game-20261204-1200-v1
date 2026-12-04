@@ -389,7 +389,7 @@ export function selectWaypoint(world, siteId, audio) {
 export function snapshot(world) {
   return {
     mode: world.mode, chart: world.chart, paused: world.paused,
-    ship: { x: world.ship.x, y: world.ship.y, vx: world.ship.vx, vy: world.ship.vy, fuel: world.ship.fuel, hull: world.ship.hull, science: world.ship.science, cargo: world.ship.cargo },
+    ship: { x: world.ship.x, y: world.ship.y, vx: world.ship.vx, vy: world.ship.vy, fuel: world.ship.fuel, hull: world.ship.hull, science: world.ship.science, cargo: world.ship.cargo, thrusting: world.ship.thrusting, boosting: world.ship.boosting },
     sites: world.galaxy.sites.map((site) => ({ id: site.id, name: site.name, x: site.x, y: site.y, explored: site.explored, kind: site.kind })),
     log: world.log.map((entry) => ({ ...entry })),
     discoveries: world.visited.size, charted: world.galaxy.charted.size,
